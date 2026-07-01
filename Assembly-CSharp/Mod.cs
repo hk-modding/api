@@ -203,6 +203,14 @@ namespace Modding
             UnityEngine.SceneManagement.SceneManager.activeSceneChanged += SceneChanged;
         }
 
+        internal void UnhookSaveMethods()
+        {
+            ModHooks.ApplicationQuitHook -= SaveGlobalSettings;
+            ModHooks.SaveLocalSettings -= SaveLocalSettings;
+            ModHooks.LoadLocalSettings -= LoadLocalSettings;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged -= SceneChanged;
+        }
+
         private void SceneChanged(Scene arg0, Scene arg1)
         {
             if (arg1.name != Constants.MENU_SCENE) return;
