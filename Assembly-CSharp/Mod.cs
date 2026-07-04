@@ -38,6 +38,11 @@ namespace Modding
         /// </summary>
         public readonly string Name;
 
+        /// <summary>
+        ///     The mod directory. Matches `Assembly.Location`, but can be relied on during hot reloading.
+        /// </summary>
+        public string ModDirectory { get; internal set; }
+
         /// <inheritdoc />
         /// <summary>
         ///     Constructs the mod, assigns the instance and sets the name.
@@ -110,17 +115,13 @@ namespace Modding
         {
             string globalSettingsFileName = $"{GetType().Name}.GlobalSettings.json";
 
-            string location = GetType().Assembly.Location;
-            if (!string.IsNullOrEmpty(location))
-            { // TODO: not set while hot reloading
-                string directory = Path.GetDirectoryName(location);
-                string globalSettingsOverride = Path.Combine(directory, globalSettingsFileName);
+            string directory = Path.GetDirectoryName(ModDirectory);
+            string globalSettingsOverride = Path.Combine(directory, globalSettingsFileName);
 
-                if (File.Exists(globalSettingsOverride))
-                {
-                    Log("Overriding Global Settings path with Mod directory");
-                    return globalSettingsOverride;
-                }
+            if (File.Exists(globalSettingsOverride))
+            {
+                Log("Overriding Global Settings path with Mod directory");
+                return globalSettingsOverride;
             }
             
             return Path.Combine(Application.persistentDataPath, globalSettingsFileName);
