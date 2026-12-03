@@ -474,6 +474,9 @@ namespace Modding.Patches
 
         [MonoModIgnore]
         private extern void CancelAttack();
+        
+        [MonoModIgnore]
+        public HeroVibrationController vibrationCtrl;
 
         [MonoModIgnore]
         private extern void CancelBounce();
@@ -638,7 +641,7 @@ namespace Modding.Patches
                     if (this.cState.wallSliding)
                     {
                         this.cState.wallSliding = false;
-                        this.wallSlideVibrationPlayer.Stop();
+                        this.vibrationCtrl.StopWallSlide();
                     }
 
                     if (this.cState.touchingWall)
