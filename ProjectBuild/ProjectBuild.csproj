@@ -139,10 +139,7 @@
         <Copy Condition="'$(RuntimeIdentifier)' != ''" SourceFiles="$(Pkgunityscenerepacker)/runtimes/$(RuntimeIdentifier)/native/$(NativeLibPrefix)unityscenerepacker$(NativeLibExtension)" DestinationFolder="$(OutputDir)" />
     </Target>
 
-    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
-
-    <!--<Target Name="CopyOutputAfterFinal" AfterTargets="OutputFinal" Condition="'$(CopyDir)' != ''">-->
-    <Target Condition="'false' == 'true'" Name="CopyOutputAfterFinal" AfterTargets="OutputFinal">
+    <Target Name="CopyOutputAfterFinal" AfterTargets="OutputFinal" Condition="'$(CopyDir)' != ''">
         <ItemGroup>
             <OutputFiles Include="$(OutputDir)\**\*" />
         </ItemGroup>
