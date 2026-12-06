@@ -19,7 +19,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <OutputDir>../OutputFinal</OutputDir>
+        <OutputDir>$(MSBuildProjectDirectory)/../OutputFinal</OutputDir>
         <!-- todo macOS -->
         <GamePath Condition="'$(OS)' == 'Windows_NT'">C:/Program Files (x86)/Steam/steamapps/common/Hollow Knight</GamePath>
         <GamePath Condition="'$(OS)' != 'Windows_NT'">$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight</GamePath>
@@ -108,9 +108,7 @@
         <Copy SourceFiles="@(Dependencies)" DestinationFolder="$(ExampleDir)/HollowKnightManaged/" />
     </Target>
 
-    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
-
-    <Target Condition="'false' == 'true'" Name="OutputFinal" AfterTargets="PostBuild">
+    <Target Name="OutputFinal" AfterTargets="CopyPrepatchMonoModPatch">
         <!-- Cleanup -->
         <RemoveDir Directories="$(OutputDir)/" />
 
@@ -119,10 +117,10 @@
 
         <!-- Copy the API, the documentation, and the README. -->
         <Copy SourceFiles="../README.ModdingApi.md" DestinationFiles="$(OutputDir)/README.md" />
-        <Copy SourceFiles="$(TargetDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="$(OutputDir)/Assembly-CSharp.dll" />
-        <Copy SourceFiles="$(TargetDir)Assembly-CSharp.mm.xml" DestinationFiles="$(OutputDir)/Assembly-CSharp.xml" />
-        <Copy SourceFiles="$(TargetDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="$(OutputDir)/TeamCherry.Localization.dll" />
-        <Copy SourceFiles="$(TargetDir)TeamCherry.Localization.mm.xml" DestinationFiles="$(OutputDir)/TeamCherry.Localization.xml" />
+        <Copy SourceFiles="$(AssemblyFileDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="$(OutputDir)/Assembly-CSharp.dll" />
+        <Copy SourceFiles="$(AssemblyFileDir)Assembly-CSharp.mm.xml" DestinationFiles="$(OutputDir)/Assembly-CSharp.xml" />
+        <Copy SourceFiles="$(AssemblyFileDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="$(OutputDir)/TeamCherry.Localization.dll" />
+        <Copy SourceFiles="$(AssemblyFileDir)TeamCherry.Localization.mm.xml" DestinationFiles="$(OutputDir)/TeamCherry.Localization.xml" />
 
         <!-- Copy the dependencies for the API and hooks for mods -->
         <Copy SourceFiles="@(Dependencies)" DestinationFolder="$(OutputDir)" />
@@ -141,6 +139,8 @@
         <Copy Condition="'$(RuntimeIdentifier)' != ''" SourceFiles="$(Pkgunityscenerepacker)/runtimes/$(RuntimeIdentifier)/native/$(NativeLibPrefix)unityscenerepacker$(NativeLibExtension)" DestinationFolder="$(OutputDir)" />
     </Target>
 
+    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
+
     <!--<Target Name="CopyOutputAfterFinal" AfterTargets="OutputFinal" Condition="'$(CopyDir)' != ''">-->
     <Target Condition="'false' == 'true'" Name="CopyOutputAfterFinal" AfterTargets="OutputFinal">
         <ItemGroup>
@@ -151,6 +151,9 @@
 
     <ItemGroup>
         <PackageReference Include="MonoMod.RuntimeDetour.HookGen" Version="22.7.31.1" GeneratePathProperty="true">
+            <IncludeAssets>all</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="unityscenerepacker" Version="2.4.0" GeneratePathProperty="true">
             <IncludeAssets>all</IncludeAssets>
         </PackageReference>
         <ProjectReference Include="../Assembly-CSharp/Assembly-CSharp.csproj" >

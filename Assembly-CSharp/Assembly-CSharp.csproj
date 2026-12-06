@@ -28,7 +28,7 @@
         <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.6" />
         <PackageReference Include="MonoMod.Utils" Version="25.0.14" />
 
-        <PackageReference Include="unityscenerepacker" Version="2.4.0" GeneratePathProperty="true" />
+        <PackageReference Include="unityscenerepacker" Version="2.4.0" />
     </ItemGroup>
 
     <ItemGroup>
