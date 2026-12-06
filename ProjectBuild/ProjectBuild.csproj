@@ -32,6 +32,7 @@
     <PropertyGroup>
         <AssemblyFileDir>$(MSBuildProjectDirectory)/../Assembly-CSharp/bin/$(Configuration)/$(TargetFramework)/</AssemblyFileDir>
         <PrePatcherFileDir>$(MSBuildProjectDirectory)/../PrePatcher/bin/$(Configuration)/$(TargetFramework)/</PrePatcherFileDir>
+        <ExampleDir>$(MSBuildProjectDirectory)/../Examples/</ExampleDir>
     </PropertyGroup>
 
     <ItemGroup>
@@ -92,23 +93,22 @@
         <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.TK2D.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.TK2D.dll" />
     </Target>
     
-    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
-
-    <!--<Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'$(SetupExamples)' == 'true'">-->
-    <Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'false' == 'true'">
-        <RemoveDir Directories="../Examples/HollowKnightManaged/" />
-        <MakeDir Directories="../Examples/HollowKnightManaged/" />
+    <Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'$(SetupExamples)' == 'true'">
+        <RemoveDir Directories="$(ExampleDir)/HollowKnightManaged/" />
+        <MakeDir Directories="$(ExampleDir)/HollowKnightManaged/" />
         <!-- Copy the vanilla files. -->
-        <Copy SourceFiles="@(VanillaFiles)" DestinationFolder="../Examples/HollowKnightManaged/" />
+        <Copy SourceFiles="@(VanillaFiles)" DestinationFolder="$(ExampleDir)/HollowKnightManaged/" />
         <!-- Copy the API and the documentation -->
-        <Copy SourceFiles="$(TargetDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="../Examples/HollowKnightManaged/Assembly-CSharp.dll" />
-        <Copy SourceFiles="$(TargetDir)Assembly-CSharp.mm.xml" DestinationFiles="../Examples/HollowKnightManaged/Assembly-CSharp.xml" />
-        <Copy SourceFiles="$(TargetDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="../Examples/HollowKnightManaged/TeamCherry.Localization.dll" />
-        <Copy SourceFiles="$(TargetDir)TeamCherry.Localization.mm.xml" DestinationFiles="../Examples/HollowKnightManaged/TeamCherry.Localization.xml" />
+        <Copy SourceFiles="$(AssemblyFileDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="$(ExampleDir)/HollowKnightManaged/Assembly-CSharp.dll" />
+        <Copy SourceFiles="$(AssemblyFileDir)Assembly-CSharp.mm.xml" DestinationFiles="$(ExampleDir)/HollowKnightManaged/Assembly-CSharp.xml" />
+        <Copy SourceFiles="$(AssemblyFileDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="$(ExampleDir)/HollowKnightManaged/TeamCherry.Localization.dll" />
+        <Copy SourceFiles="$(AssemblyFileDir)TeamCherry.Localization.mm.xml" DestinationFiles="$(ExampleDir)/HollowKnightManaged/TeamCherry.Localization.xml" />
 
         <!-- Copy the dependencies for the API and hooks for mods -->
-        <Copy SourceFiles="@(Dependencies)" DestinationFolder="../Examples/HollowKnightManaged/" />
+        <Copy SourceFiles="@(Dependencies)" DestinationFolder="$(ExampleDir)/HollowKnightManaged/" />
     </Target>
+
+    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
 
     <Target Condition="'false' == 'true'" Name="OutputFinal" AfterTargets="PostBuild">
         <!-- Cleanup -->
