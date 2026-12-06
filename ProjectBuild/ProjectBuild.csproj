@@ -30,8 +30,8 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <AssemblyFileDir>$(MSBuildProjectDirectory)/../Assembly-CSharp/bin/$(Configuration)/$(TargetFramework)/</AssemblyFileDir>
-        <PrePatcherFileDir>$(MSBuildProjectDirectory)/../PrePatcher/bin/$(Configuration)/$(TargetFramework)/</PrePatcherFileDir>
+        <AssemblyFileDir>$(MSBuildProjectDirectory)/../Assembly-CSharp/bin/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</AssemblyFileDir>
+        <PrePatcherFileDir>$(MSBuildProjectDirectory)/../PrePatcher/bin/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</PrePatcherFileDir>
         <ExampleDir>$(MSBuildProjectDirectory)/../Examples/</ExampleDir>
     </PropertyGroup>
 
@@ -40,22 +40,23 @@
         <BuildDir Include="$(TargetDir)" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_Assembly-CSharp.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_PlayMaker.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Utils.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Rocks.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Pdb.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.RuntimeDetour.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Backports.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Core.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.ILHelpers.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Iced.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/System.ValueTuple.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.BuildBot.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.Cinematics.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.Localization.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.NestedFadeGroup.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.SharedUtils.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.TK2D.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Mdb.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Rocks.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Pdb.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Backports.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Core.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Iced.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.ILHelpers.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.RuntimeDetour.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Utils.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/System.ValueTuple.dll" />
     </ItemGroup>
 
     <Target Name="Logging" AfterTargets="PostBuildEvent">
@@ -151,7 +152,7 @@
             <IncludeAssets>all</IncludeAssets>
         </PackageReference>
         <PackageReference Include="unityscenerepacker" Version="2.4.0" GeneratePathProperty="true">
-            <IncludeAssets>all</IncludeAssets>
+            <IncludeAssets>none</IncludeAssets>
         </PackageReference>
         <ProjectReference Include="../Assembly-CSharp/Assembly-CSharp.csproj" >
             <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
