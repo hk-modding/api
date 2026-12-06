@@ -1,0 +1,169 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net472</TargetFramework>
+        <!--<TargetFramework>netstandard2.1</TargetFramework>-->
+        <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <AssemblyTitle>ProjectBuild</AssemblyTitle>
+        <Product>ProjectBuild</Product>
+        <Copyright>Copyright © 2026</Copyright>
+        <OutputPath>bin/$(Configuration)/</OutputPath>
+        <LangVersion>latest</LangVersion>
+        <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+        <FrameworkPathOverride>$(MSBuildProjectDirectory)/../Vanilla</FrameworkPathOverride>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DebugType Condition=" '$(Configuration)' == 'Debug' ">full</DebugType>
+        <DebugType Condition=" '$(Configuration)' == 'Release' ">pdbonly</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <OutputDir>../OutputFinal</OutputDir>
+        <!-- todo macOS -->
+        <GamePath Condition="'$(OS)' == 'Windows_NT'">C:/Program Files (x86)/Steam/steamapps/common/Hollow Knight</GamePath>
+        <GamePath Condition="'$(OS)' != 'Windows_NT'">$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight</GamePath>
+        <CopyDir>$(GamePath)/hollow_knight_Data/Managed</CopyDir>
+
+        <Mono Condition="$(OS) == WINDOWS_NT" />
+        <Mono Condition="$(OS) != WINDOWS_NT">mono</Mono>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <AssemblyFileDir>$(MSBuildProjectDirectory)/../Assembly-CSharp/bin/$(Configuration)/$(TargetFramework)/</AssemblyFileDir>
+        <PrePatcherFileDir>$(MSBuildProjectDirectory)/../PrePatcher/bin/$(Configuration)/$(TargetFramework)/</PrePatcherFileDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <VanillaFiles Include="$(FrameworkPathOverride)/*" />
+        <BuildDir Include="$(TargetDir)" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_Assembly-CSharp.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_PlayMaker.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Utils.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Rocks.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Pdb.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.RuntimeDetour.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Backports.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Core.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.ILHelpers.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Iced.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/System.ValueTuple.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.BuildBot.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.Cinematics.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.Localization.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.NestedFadeGroup.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.SharedUtils.dll" />
+        <Dependencies Include="$(AssemblyFileDir)/MMHOOK_TeamCherry.TK2D.dll" />
+    </ItemGroup>
+
+    <Target Name="Logging" AfterTargets="PostBuildEvent">
+        <Message Importance="normal" IsCritical="true" Text="AssemblyFileDir = $(AssemblyFileDir)" />
+        <Message Importance="normal" IsCritical="true" Text="PrePatcherFileDir = $(PrePatcherFileDir)" />
+        <Message Importance="normal" IsCritical="true" Text="VanillaFiles = @(VanillaFiles)" />
+        <Message Importance="normal" IsCritical="true" Text="BuildDir = @(BuildDir)" />
+        <Message Importance="normal" IsCritical="true" Text="Dependencies = @(Dependencies)" />
+    </Target>
+
+    <Target Name="CopyPrepatchMonoModPatch" AfterTargets="Logging">
+        <Delete Condition="Exists('$(OutputDir)')" Files="$(OutputDir)" />
+
+        <!--<Copy SkipUnchangedFiles="true" SourceFiles="@(VanillaFiles)" DestinationFolder="@(BuildDir)" />-->
+
+        <Exec WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(PrePatcherFileDir)/PrePatcher.exe&quot; Assembly-CSharp.dll Assembly-CSharp-patched.dll" />
+        <Copy SkipUnchangedFiles="true" SourceFiles="$(AssemblyFileDir)/Assembly-CSharp-patched.dll" DestinationFiles="$(AssemblyFileDir)/Assembly-CSharp.dll" />
+
+        <Delete Condition="Exists('$(AssemblyFileDir)/MONOMODDED_TeamCherry.Localization.dll')" Files="$(AssemblyFileDir)/MONOMODDED_TeamCherry.Localization.dll" />
+        <Exec WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(AssemblyFileDir)/MonoMod.Patcher.exe&quot; TeamCherry.Localization.dll" />
+        <!-- because we patch in a value we'll reference in assembly-csharp -->
+        <Copy SkipUnchangedFiles="true" SourceFiles="$(AssemblyFileDir)/MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="$(AssemblyFileDir)/TeamCherry.Localization.dll" />
+
+        <Delete Condition="Exists('$(AssemblyFileDir)/MONOMODDED_Assembly-CSharp.dll')" Files="$(AssemblyFileDir)/MONOMODDED_Assembly-CSharp.dll" />
+        <Exec WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(AssemblyFileDir)/MonoMod.Patcher.exe&quot; Assembly-CSharp.dll" />
+
+        <!-- Generate Hooks !-->
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_Assembly-CSharp.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private Assembly-CSharp.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_Playmaker.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private PlayMaker.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.BuildBot.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.BuildBot.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.Cinematics.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.Cinematics.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.Localization.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.Localization.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.NestedFadeGroup.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.NestedFadeGroup.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.SharedUtils.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.SharedUtils.dll" />
+        <Exec Condition="!Exists('$(AssemblyFileDir)/MMHOOK_TeamCherry.TK2D.dll')" WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(TargetDir)/MonoMod.RuntimeDetour.HookGen.exe&quot; --private TeamCherry.TK2D.dll" />
+    </Target>
+    
+    <!-- ToDo: FixMe: un-condition these following ones and fix the directories -->
+
+    <!--<Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'$(SetupExamples)' == 'true'">-->
+    <Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'false' == 'true'">
+        <RemoveDir Directories="../Examples/HollowKnightManaged/" />
+        <MakeDir Directories="../Examples/HollowKnightManaged/" />
+        <!-- Copy the vanilla files. -->
+        <Copy SourceFiles="@(VanillaFiles)" DestinationFolder="../Examples/HollowKnightManaged/" />
+        <!-- Copy the API and the documentation -->
+        <Copy SourceFiles="$(TargetDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="../Examples/HollowKnightManaged/Assembly-CSharp.dll" />
+        <Copy SourceFiles="$(TargetDir)Assembly-CSharp.mm.xml" DestinationFiles="../Examples/HollowKnightManaged/Assembly-CSharp.xml" />
+        <Copy SourceFiles="$(TargetDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="../Examples/HollowKnightManaged/TeamCherry.Localization.dll" />
+        <Copy SourceFiles="$(TargetDir)TeamCherry.Localization.mm.xml" DestinationFiles="../Examples/HollowKnightManaged/TeamCherry.Localization.xml" />
+
+        <!-- Copy the dependencies for the API and hooks for mods -->
+        <Copy SourceFiles="@(Dependencies)" DestinationFolder="../Examples/HollowKnightManaged/" />
+    </Target>
+
+    <Target Condition="'false' == 'true'" Name="OutputFinal" AfterTargets="PostBuild">
+        <!-- Cleanup -->
+        <RemoveDir Directories="$(OutputDir)/" />
+
+        <!-- Make the output directory -->
+        <MakeDir Directories="$(OutputDir)/" />
+
+        <!-- Copy the API, the documentation, and the README. -->
+        <Copy SourceFiles="../README.ModdingApi.md" DestinationFiles="$(OutputDir)/README.md" />
+        <Copy SourceFiles="$(TargetDir)MONOMODDED_Assembly-CSharp.dll" DestinationFiles="$(OutputDir)/Assembly-CSharp.dll" />
+        <Copy SourceFiles="$(TargetDir)Assembly-CSharp.mm.xml" DestinationFiles="$(OutputDir)/Assembly-CSharp.xml" />
+        <Copy SourceFiles="$(TargetDir)MONOMODDED_TeamCherry.Localization.dll" DestinationFiles="$(OutputDir)/TeamCherry.Localization.dll" />
+        <Copy SourceFiles="$(TargetDir)TeamCherry.Localization.mm.xml" DestinationFiles="$(OutputDir)/TeamCherry.Localization.xml" />
+
+        <!-- Copy the dependencies for the API and hooks for mods -->
+        <Copy SourceFiles="@(Dependencies)" DestinationFolder="$(OutputDir)" />
+
+        <PropertyGroup>
+            <NativeLibPrefix Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+            <NativeLibExtension Condition="'$(RuntimeIdentifier)' == 'win-x64'">.dll</NativeLibExtension>
+            <NativeLibPrefix Condition=" '$(RuntimeIdentifier)' == 'linux-x64'">lib</NativeLibPrefix>
+            <NativeLibExtension Condition=" '$(RuntimeIdentifier)' == 'linux-x64'">.so</NativeLibExtension>
+            <NativeLibPrefix Condition=" '$(RuntimeIdentifier)' == 'osx-x64'">lib</NativeLibPrefix>
+            <NativeLibExtension Condition=" '$(RuntimeIdentifier)' == 'osx-x64'">.dylib</NativeLibExtension>
+        </PropertyGroup>
+
+        <Warning Condition="'$(RuntimeIdentifier)' == ''" Text="Runtime identifier unknown, pass `--runtime win-x64` to include native dependencies" />
+        <!-- on .NET 5 and up, msbuild can automatically copy the relevant files from /runtimes/$RID/native/library.{dll,so,dylib}. Unfortunately, we're on net472 -->
+        <Copy Condition="'$(RuntimeIdentifier)' != ''" SourceFiles="$(Pkgunityscenerepacker)/runtimes/$(RuntimeIdentifier)/native/$(NativeLibPrefix)unityscenerepacker$(NativeLibExtension)" DestinationFolder="$(OutputDir)" />
+    </Target>
+
+    <!--<Target Name="CopyOutputAfterFinal" AfterTargets="OutputFinal" Condition="'$(CopyDir)' != ''">-->
+    <Target Condition="'false' == 'true'" Name="CopyOutputAfterFinal" AfterTargets="OutputFinal">
+        <ItemGroup>
+            <OutputFiles Include="$(OutputDir)\**\*" />
+        </ItemGroup>
+        <Copy SourceFiles="@(OutputFiles)" DestinationFolder="$(CopyDir)" />
+    </Target>
+
+    <ItemGroup>
+        <PackageReference Include="MonoMod.RuntimeDetour.HookGen" Version="22.7.31.1" GeneratePathProperty="true">
+            <IncludeAssets>all</IncludeAssets>
+        </PackageReference>
+        <ProjectReference Include="../Assembly-CSharp/Assembly-CSharp.csproj" >
+            <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+            <IncludeAssets>none</IncludeAssets>
+        </ProjectReference>
+        <ProjectReference Include="../PrePatcher/PrePatcher.csproj" >
+            <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+            <IncludeAssets>none</IncludeAssets>
+        </ProjectReference>
+        <ProjectReference Include="../TeamCherry.Localization/TeamCherry.Localization.csproj" >
+            <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+            <IncludeAssets>none</IncludeAssets>
+        </ProjectReference>
+    </ItemGroup>
+</Project>

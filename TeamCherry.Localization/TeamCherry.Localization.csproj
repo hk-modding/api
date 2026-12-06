@@ -8,6 +8,7 @@
         <Product>Modding API</Product>
         <Copyright>Copyright © 2026</Copyright>
         <OutputPath>bin/$(Configuration)/</OutputPath>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
         <RestorePackagesPath>packages</RestorePackagesPath>
         <LangVersion>latest</LangVersion>
@@ -17,23 +18,15 @@
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
         <DebugType>full</DebugType>
-        <DocumentationFile>bin\$(Configuration)\TeamCherry.Localization.mm.xml</DocumentationFile>
     </PropertyGroup>
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
         <DebugType>pdbonly</DebugType>
-        <DocumentationFile>bin\$(Configuration)\TeamCherry.Localization.mm.xml</DocumentationFile>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="MonoMod.Patcher" Version="25.0.1">
-            <IncludeAssets>all</IncludeAssets>
-        </PackageReference>
-        <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.6">
-            <IncludeAssets>all</IncludeAssets>
-        </PackageReference>
-        <PackageReference Include="MonoMod.Utils" Version="25.0.14">
-            <IncludeAssets>all</IncludeAssets>
-        </PackageReference>
+        <PackageReference Include="MonoMod.Patcher" Version="25.0.1" />
+        <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.6" />
+        <PackageReference Include="MonoMod.Utils" Version="25.0.14" />
     </ItemGroup>
 
     <ItemGroup>
