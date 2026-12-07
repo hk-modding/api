@@ -17,7 +17,8 @@ Build
 
 1. Clone the repository!
 2. Copy the Managed folder from your Hollow Knight installation into the solution folder and name it Vanilla.
-3. Build the solution using an IDE or `dotnet build`.
+3. Build the solution using an IDE or `dotnet build`. Due to dotnet build constraints, you'll need to pass the
+runtime identifier using `SlnRuntimeIdentifier`. e.g. `dotnet build -p:SlnRuntimeIdentifier=linux-x64`.
 4. The result will be in `OutputFinal`
 
 License
