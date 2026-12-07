@@ -154,7 +154,7 @@
         <PackageReference Include="unityscenerepacker" Version="2.4.0" GeneratePathProperty="true">
             <IncludeAssets>none</IncludeAssets>
         </PackageReference>
-        <ProjectReference Include="../Assembly-CSharp/Assembly-CSharp.csproj" >
+        <ProjectReference Include="../Assembly-CSharp/Assembly-CSharp.csproj">
             <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
             <IncludeAssets>none</IncludeAssets>
         </ProjectReference>
