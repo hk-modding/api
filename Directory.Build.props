@@ -1,0 +1,7 @@
+<!-- Workaround for not being able to pass runtime to solutions :/     -->
+<!-- https://github.com/dotnet/sdk/issues/14281#issuecomment-876510589 -->
+<Project>
+  <PropertyGroup>
+    <RuntimeIdentifier>$(SlnRuntimeIdentifier)</RuntimeIdentifier>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Assembly-CSharp/Assembly-CSharp.csproj">
+    <BuildDependency Project="PrePatcher/PrePatcher.csproj" />
+  </Project>
+  <Project Path="PrePatcher/PrePatcher.csproj" />
+  <Project Path="ProjectBuild/ProjectBuild.csproj" />
+  <Project Path="TeamCherry.Localization/TeamCherry.Localization.csproj" />
+</Solution>
