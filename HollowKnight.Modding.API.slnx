@@ -1,7 +1,6 @@
 <Solution>
   <Project Path="Assembly-CSharp/Assembly-CSharp.csproj">
     <BuildDependency Project="PrePatcher/PrePatcher.csproj" />
-    <BuildDependency Project="ProjectBuild/ProjectBuild.csproj" />
   </Project>
   <Project Path="PrePatcher/PrePatcher.csproj" />
   <Project Path="ProjectBuild/ProjectBuild.csproj" />
