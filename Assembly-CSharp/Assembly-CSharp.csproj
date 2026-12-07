@@ -50,9 +50,8 @@
     <ItemGroup>
         <Reference Include="../Vanilla/Assembly-CSharp.dll" />
         <Reference Include="../Vanilla/TeamCherry.*.dll" />
-        <!--<Reference Include="../Vanilla/mscorlib.dll"/>-->
-        <Reference Include="../override/mscorlib.dll" />
-        <Reference Include="../Vanilla/netstandard.dll" />
+        <Reference Include="../Vanilla/mscorlib.dll"/>
+        <Reference Include="../Vanilla/netstandard.dll"/>
         <Reference Include="../Vanilla/Newtonsoft.Json.dll" />
         <Reference Include="../Vanilla/PlayMaker.dll" />
         <Reference Include="../Vanilla/UnityEngine.dll" />
