@@ -1,0 +1,1520 @@
+{
+  "source_base_path": "/github/workspace/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.CanvasUtil.RectData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.CanvasUtil.RectData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.CanvasUtil.RectData",
+      "Summary": "<p sourcefile=\"api/Modding.CanvasUtil.RectData.yml\" sourcestartlinenumber=\"1\">Rectangle Helper Class</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.CanvasUtil.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.CanvasUtil.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.CanvasUtil",
+      "Summary": "<p sourcefile=\"api/Modding.CanvasUtil.yml\" sourcestartlinenumber=\"1\">Utility with helpful functions for drawing canvas elements on screen.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.IMappablePlayerActions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.IMappablePlayerActions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters.IMappablePlayerActions",
+      "Summary": "<p sourcefile=\"api/Modding.Converters.IMappablePlayerActions.yml\" sourcestartlinenumber=\"1\">An interface to signify mappable player actions to be used in conjunction with <code>PlayerActionSetConverter</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.JsonConverter-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.JsonConverter-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters.JsonConverter<TClass>",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.PlayerActionSetConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.PlayerActionSetConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters.PlayerActionSetConverter",
+      "Summary": "<p sourcefile=\"api/Modding.Converters.PlayerActionSetConverter.yml\" sourcestartlinenumber=\"1\">JsonConverter to serialize and deserialize classes that derive from <code>PlayerActionSet</code>.<br>\nThe target class needs to have a parameterless constructor\nthat initializes the player actions that get read/written.<br>\nAll of the added actions will get processed,\nso if there are unmappable actions, an <code>IMappablePlayerActions</code> interface should be added\nto filter the mappable keybinds.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.Vector2Converter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.Vector2Converter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters.Vector2Converter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.Vector3Converter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.Vector3Converter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters.Vector3Converter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Converters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Converters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Converters",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.DeconstructUtil.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.DeconstructUtil.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.DeconstructUtil",
+      "Summary": "<p sourcefile=\"api/Modding.DeconstructUtil.yml\" sourcestartlinenumber=\"1\">Used for Deconstruct when not given by .NET</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.AfterTakeDamageHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.AfterTakeDamageHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.AfterTakeDamageHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.AfterTakeDamageHandler.yml\" sourcestartlinenumber=\"1\">Called at the end of the take damage function</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.CharmUpdateHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.CharmUpdateHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.CharmUpdateHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.CharmUpdateHandler.yml\" sourcestartlinenumber=\"1\">Called after player values for charms have been set</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetBoolProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetBoolProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetBoolProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetBoolProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get a bool</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetFloatProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetFloatProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetFloatProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetFloatProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get a float</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetIntProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetIntProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetIntProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetIntProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get an int</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetStringProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetStringProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetStringProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetStringProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get a string</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetVariableProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetVariableProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetVariableProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetVariableProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get a generic variable</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.GetVector3Proxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.GetVector3Proxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.GetVector3Proxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.GetVector3Proxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to get a Vector3</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.HitInstanceHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.HitInstanceHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.HitInstanceHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.HitInstanceHandler.yml\" sourcestartlinenumber=\"1\">Called when a HitInstance is created in TakeDamage. The hit instance returned defines the hit behavior that will\nhappen. Overrides default behavior</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.LanguageGetProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.LanguageGetProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.LanguageGetProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.LanguageGetProxy.yml\" sourcestartlinenumber=\"1\">Called whenever localization specific strings are requested</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.OnEnableEnemyHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.OnEnableEnemyHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.OnEnableEnemyHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.OnEnableEnemyHandler.yml\" sourcestartlinenumber=\"1\">Called when an enemy is enabled. Check this isDead flag to see if they're already dead. If you return true, this\nwill mark the enemy as already dead on load. Default behavior is to return the value inside &quot;isAlreadyDead&quot;.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.OnReceiveDeathEventHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.OnReceiveDeathEventHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.OnReceiveDeathEventHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.OnReceiveDeathEventHandler.yml\" sourcestartlinenumber=\"1\">Called when an enemy recieves a death event. It looks like this event may be called multiple times on an enemy, so\ncheck &quot;eventAlreadyReceived&quot; to see if the event has been fired more than once.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.RecordKillForJournalHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.RecordKillForJournalHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.RecordKillForJournalHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.RecordKillForJournalHandler.yml\" sourcestartlinenumber=\"1\">Called when an enemy dies and a journal kill is recorded. You may use the &quot;playerDataName&quot; string or one of the\nadditional pre-formatted player data strings to look up values in playerData.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetBoolProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetBoolProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetBoolProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetBoolProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set a bool</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetFloatProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetFloatProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetFloatProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetFloatProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set a float</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetIntProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetIntProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetIntProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetIntProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set an int</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetStringProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetStringProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetStringProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetStringProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set a string</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetVariableProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetVariableProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetVariableProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetVariableProxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set a generic variable</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SetVector3Proxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SetVector3Proxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SetVector3Proxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SetVector3Proxy.yml\" sourcestartlinenumber=\"1\">Called when anything in the game tries to set a Vector3</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.SlashHitHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.SlashHitHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.SlashHitHandler",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.SlashHitHandler.yml\" sourcestartlinenumber=\"1\">Called whenever nail strikes something</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.TakeDamageProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.TakeDamageProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.TakeDamageProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.TakeDamageProxy.yml\" sourcestartlinenumber=\"1\">Called when damage is dealt to the player</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.TakeHealthProxy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.TakeHealthProxy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates.TakeHealthProxy",
+      "Summary": "<p sourcefile=\"api/Modding.Delegates.TakeHealthProxy.yml\" sourcestartlinenumber=\"1\">Called when health is taken from the player</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Delegates.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Delegates.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Delegates",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ICustomMenuMod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ICustomMenuMod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ICustomMenuMod",
+      "Summary": "<p sourcefile=\"api/Modding.ICustomMenuMod.yml\" sourcestartlinenumber=\"1\">Interface which signifies that this mod will register a custom menu in the mod list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.IGlobalSettings-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.IGlobalSettings-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.IGlobalSettings<S>",
+      "Summary": "<p sourcefile=\"api/Modding.IGlobalSettings-1.yml\" sourcestartlinenumber=\"1\">An interface that signifies that the mod will save global data.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ILocalSettings-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ILocalSettings-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ILocalSettings<S>",
+      "Summary": "<p sourcefile=\"api/Modding.ILocalSettings-1.yml\" sourcestartlinenumber=\"1\">An interface that signifies that the mod will save data into a save file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ILogger.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ILogger.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ILogger",
+      "Summary": "<p sourcefile=\"api/Modding.ILogger.yml\" sourcestartlinenumber=\"1\">Logging Utility</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.IMenuMod.MenuEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.IMenuMod.MenuEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.IMenuMod.MenuEntry",
+      "Summary": "<p sourcefile=\"api/Modding.IMenuMod.MenuEntry.yml\" sourcestartlinenumber=\"1\">A struct representing a menu option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.IMenuMod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.IMenuMod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.IMenuMod",
+      "Summary": "<p sourcefile=\"api/Modding.IMenuMod.yml\" sourcestartlinenumber=\"1\">Interface which signifies that this mod will register a menu in the mod list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.IMod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.IMod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.IMod",
+      "Summary": "<p sourcefile=\"api/Modding.IMod.yml\" sourcestartlinenumber=\"1\">Logging Utility</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ITogglableMod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ITogglableMod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ITogglableMod",
+      "Summary": "<p sourcefile=\"api/Modding.ITogglableMod.yml\" sourcestartlinenumber=\"1\">Logging Utility</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.InGameConsoleSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.InGameConsoleSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.InGameConsoleSettings",
+      "Summary": "<p sourcefile=\"api/Modding.InGameConsoleSettings.yml\" sourcestartlinenumber=\"1\">Settins related to the in-game console</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.JsonConverterTypes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.JsonConverterTypes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.JsonConverterTypes",
+      "Summary": "<p sourcefile=\"api/Modding.JsonConverterTypes.yml\" sourcestartlinenumber=\"1\">Wrapper over converters used for Unity types with JSON.NET</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.KeybindUtil.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.KeybindUtil.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.KeybindUtil",
+      "Summary": "<p sourcefile=\"api/Modding.KeybindUtil.yml\" sourcestartlinenumber=\"1\">Utils for interacting with InControl keybindings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.LogLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.LogLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.LogLevel",
+      "Summary": "<p sourcefile=\"api/Modding.LogLevel.yml\" sourcestartlinenumber=\"1\">What level should logs be done at?</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.LogLevelExt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.LogLevelExt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.LogLevelExt",
+      "Summary": "<p sourcefile=\"api/Modding.LogLevelExt.yml\" sourcestartlinenumber=\"1\">Methods for the logging level enum</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Loggable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Loggable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Loggable",
+      "Summary": "<p sourcefile=\"api/Modding.Loggable.yml\" sourcestartlinenumber=\"1\">Base class that allows other classes to have context specific logging</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Logger.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Logger.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Logger",
+      "Summary": "<p sourcefile=\"api/Modding.Logger.yml\" sourcestartlinenumber=\"1\">Shared logger for mods to use.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.AnchoredPosition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.AnchoredPosition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.AnchoredPosition",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.AnchoredPosition.yml\" sourcestartlinenumber=\"1\">A struct to define anchored positioning relative to a parent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.ChainedNavGraph.ChainDir.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.ChainedNavGraph.ChainDir.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.ChainedNavGraph.ChainDir",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.ChainedNavGraph.ChainDir.yml\" sourcestartlinenumber=\"1\">The direction to chain selectables.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.ChainedNavGraph.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.ChainedNavGraph.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.ChainedNavGraph",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.ChainedNavGraph.yml\" sourcestartlinenumber=\"1\">A navigation graph that chains selectables like a circular linked list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Components.AutoSelector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Components.AutoSelector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Components.AutoSelector",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Components.AutoSelector.yml\" sourcestartlinenumber=\"1\">A component to automatically select a menu item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Components.ScrollPaneSelector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Components.ScrollPaneSelector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Components.ScrollPaneSelector",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Components.ScrollPaneSelector.yml\" sourcestartlinenumber=\"1\">A component that scrolls a pane on select</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Components.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Components.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Components",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.ButtonBindConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.ButtonBindConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.ButtonBindConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.ButtonBindConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a menu buttonBind option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.DescriptionInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.DescriptionInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.DescriptionInfo",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.DescriptionInfo.yml\" sourcestartlinenumber=\"1\">Configuration options for a horizontal option's description text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.DescriptionStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.DescriptionStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.DescriptionStyle",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.DescriptionStyle.yml\" sourcestartlinenumber=\"1\">The styling options of a horizontal option's description text</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.HorizontalOptionConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.HorizontalOptionConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.HorizontalOptionConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.HorizontalOptionConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a horizontal option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.HorizontalOptionStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.HorizontalOptionStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.HorizontalOptionStyle",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.HorizontalOptionStyle.yml\" sourcestartlinenumber=\"1\">The styling options for a horizontal option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.KeybindConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.KeybindConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.KeybindConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.KeybindConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a menu keybind option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.KeybindStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.KeybindStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.KeybindStyle",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.KeybindStyle.yml\" sourcestartlinenumber=\"1\">The styling options of a keybind menu item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.MenuButtonConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.MenuButtonConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.MenuButtonConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.MenuButtonConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a menu button.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.MenuButtonStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.MenuButtonStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.MenuButtonStyle",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.MenuButtonStyle.yml\" sourcestartlinenumber=\"1\">The styling options for a menu button.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.MenuTitleStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.MenuTitleStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.MenuTitleStyle",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.MenuTitleStyle.yml\" sourcestartlinenumber=\"1\">The styling options for the menu title.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.ScrollbarConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.ScrollbarConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.ScrollbarConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.ScrollbarConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a scrollbar.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.TextPanelConfig.TextFont.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.TextPanelConfig.TextFont.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.TextPanelConfig.TextFont",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.TextPanelConfig.TextFont.yml\" sourcestartlinenumber=\"1\">The four main fonts that Hollow Knight uses in the menus.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.TextPanelConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.TextPanelConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config.TextPanelConfig",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.Config.TextPanelConfig.yml\" sourcestartlinenumber=\"1\">Configuration options for creating a text panel.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.Config.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.Config.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.Config",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.ContentArea.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.ContentArea.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.ContentArea",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.ContentArea.yml\" sourcestartlinenumber=\"1\">A class used for adding menu items to a canvas in a specific layout.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.EnumeratorLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.EnumeratorLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.EnumeratorLayout",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.EnumeratorLayout.yml\" sourcestartlinenumber=\"1\">A layout based on an enumerator to get successive <code>RectPosition</code>s.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.GridNavGraph.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.GridNavGraph.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.GridNavGraph",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.GridNavGraph.yml\" sourcestartlinenumber=\"1\">A navigation graph that connects selectables in a grid.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.HorizontalOptionContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.HorizontalOptionContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.HorizontalOptionContent",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.HorizontalOptionContent.yml\" sourcestartlinenumber=\"1\">A helper class for creating horizontal menu options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.IContentLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.IContentLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.IContentLayout",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.IContentLayout.yml\" sourcestartlinenumber=\"1\">An interface to place successive <code>RectTransform</code>s.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.INavigationGraph.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.INavigationGraph.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.INavigationGraph",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.INavigationGraph.yml\" sourcestartlinenumber=\"1\">An interface that assembles <code>Selectable</code>s into a coherent navigation graph.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.KeybindContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.KeybindContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.KeybindContent",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.KeybindContent.yml\" sourcestartlinenumber=\"1\">A helper class for creating keybind mapping buttons.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.MenuBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.MenuBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.MenuBuilder",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.MenuBuilder.yml\" sourcestartlinenumber=\"1\">A builder style class for creating in-game menus.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.MenuButtonContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.MenuButtonContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.MenuButtonContent",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.MenuButtonContent.yml\" sourcestartlinenumber=\"1\">A helper class for creating menu buttons.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.MenuResources.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.MenuResources.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.MenuResources",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.MenuResources.yml\" sourcestartlinenumber=\"1\">Cached resources for the menu api to use</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.MenuUtils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.MenuUtils.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.MenuUtils",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.MenuUtils.yml\" sourcestartlinenumber=\"1\">Class containing some utilities for creating Menu Screens in the default style.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.NullContentLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.NullContentLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.NullContentLayout",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.NullContentLayout.yml\" sourcestartlinenumber=\"1\">A layout that does absolutely nothing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.NullNavigationGraph.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.NullNavigationGraph.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.NullNavigationGraph",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.NullNavigationGraph.yml\" sourcestartlinenumber=\"1\">A navigation graph that does nothing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.RectTransformData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.RectTransformData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.RectTransformData",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.RectTransformData.yml\" sourcestartlinenumber=\"1\">A struct to represent the data in a <code>RectTransform</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.RegularGridLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.RegularGridLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.RegularGridLayout",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.RegularGridLayout.yml\" sourcestartlinenumber=\"1\">A layout to place items in a grid pattern.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.RelLength.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.RelLength.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.RelLength",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.RelLength.yml\" sourcestartlinenumber=\"1\">A struct to define a scalar length relative to a parent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.RelVector2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.RelVector2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.RelVector2",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.RelVector2.yml\" sourcestartlinenumber=\"1\">A struct to define size relative to a parent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.ScrollPaneContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.ScrollPaneContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.ScrollPaneContent",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.ScrollPaneContent.yml\" sourcestartlinenumber=\"1\">A helper class for creating scrollbars and their associated content panes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.SingleContentLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.SingleContentLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.SingleContentLayout",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.SingleContentLayout.yml\" sourcestartlinenumber=\"1\">A layout that places every object in the same position.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.StaticContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.StaticContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu.StaticContent",
+      "Summary": "<p sourcefile=\"api/Modding.Menu.StaticContent.yml\" sourcestartlinenumber=\"1\">A helper class for creating static content.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Menu.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Menu.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Menu",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Mod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Mod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Mod",
+      "Summary": "<p sourcefile=\"api/Modding.Mod.yml\" sourcestartlinenumber=\"1\">Base class that allows other classes to have context specific logging</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ModHooks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ModHooks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ModHooks",
+      "Summary": "<p sourcefile=\"api/Modding.ModHooks.yml\" sourcestartlinenumber=\"1\">Class to hook into various events for the game.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ModHooksGlobalSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ModHooksGlobalSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ModHooksGlobalSettings",
+      "Summary": "<p sourcefile=\"api/Modding.ModHooksGlobalSettings.yml\" sourcestartlinenumber=\"1\">Class to hold GlobalSettings for the Modding API</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ModToggleDelegates.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ModToggleDelegates.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ModToggleDelegates",
+      "Summary": "<p sourcefile=\"api/Modding.ModToggleDelegates.yml\" sourcestartlinenumber=\"1\">Delegates to load an unload a mod through the menu.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ModVersionDraw.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ModVersionDraw.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ModVersionDraw",
+      "Summary": "<p sourcefile=\"api/Modding.ModVersionDraw.yml\" sourcestartlinenumber=\"1\">Class to draw the version information for the mods on the main menu.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.PreloadMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.PreloadMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.PreloadMode",
+      "Summary": "<p sourcefile=\"api/Modding.PreloadMode.yml\" sourcestartlinenumber=\"1\">Strategy preloading game objects</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.ReflectionHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.ReflectionHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.ReflectionHelper",
+      "Summary": "<p sourcefile=\"api/Modding.ReflectionHelper.yml\" sourcestartlinenumber=\"1\">A class to aid in reflection while caching it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.SimpleLogger.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.SimpleLogger.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.SimpleLogger",
+      "Summary": "<p sourcefile=\"api/Modding.SimpleLogger.yml\" sourcestartlinenumber=\"1\">Base class that allows other classes to have context specific logging</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Utils.AssemblyExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Utils.AssemblyExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Utils.AssemblyExtensions",
+      "Summary": "<p sourcefile=\"api/Modding.Utils.AssemblyExtensions.yml\" sourcestartlinenumber=\"1\">Class containing extensions used by the Modding API for interacting with assemblies.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Utils.UnityExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Utils.UnityExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Utils.UnityExtensions",
+      "Summary": "<p sourcefile=\"api/Modding.Utils.UnityExtensions.yml\" sourcestartlinenumber=\"1\">Class containing extensions used by the Modding API for interacting with Unity types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.Utils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.Utils.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding.Utils",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Modding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Modding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Modding",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/charms.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/charms.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/intro.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/intro.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/logs.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/logs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/menu_api.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/menu_api.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "img/menu_example.png",
+      "output": {
+        "resource": {
+          "relative_path": "img/menu_example.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
