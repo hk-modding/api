@@ -24,9 +24,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="MonoMod.Patcher" Version="25.0.1" />
-        <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.6" />
-        <PackageReference Include="MonoMod.Utils" Version="25.0.14" />
+        <ProjectReference Include="../external/MonoMod/src/MonoMod.Patcher/MonoMod.Patcher.csproj" />
+        <ProjectReference Include="../external/MonoMod/src/MonoMod.RuntimeDetour/MonoMod.RuntimeDetour.csproj" />
+        <ProjectReference Include="../external/MonoMod/src/MonoMod.Utils/MonoMod.Utils.csproj" />
 
         <PackageReference Include="unityscenerepacker" Version="2.4.0" />
     </ItemGroup>
