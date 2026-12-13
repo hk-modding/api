@@ -1,0 +1,3 @@
+[submodule "MonoMod"]
+	path = external/MonoMod
+	url = git@github.com:MonoMod/MonoMod.git
