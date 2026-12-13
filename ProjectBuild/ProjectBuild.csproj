@@ -52,7 +52,6 @@
         <Dependencies Include="$(AssemblyFileDir)/Mono.Cecil.Pdb.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MonoMod.Backports.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MonoMod.Core.dll" />
-        <Dependencies Include="$(AssemblyFileDir)/MonoMod.Iced.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MonoMod.ILHelpers.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MonoMod.RuntimeDetour.dll" />
         <Dependencies Include="$(AssemblyFileDir)/MonoMod.Utils.dll" />
@@ -72,6 +71,8 @@
 
         <!--<Copy SkipUnchangedFiles="true" SourceFiles="@(VanillaFiles)" DestinationFolder="@(BuildDir)" />-->
 
+        <!-- Since we're pre-build for Assembly-CSharp.dll.mm, but using its directory, copy in the vanilla files for patcher use -->
+        <Copy SourceFiles="@(VanillaFiles)" DestinationFolder="$(AssemblyFileDir)" />
         <Exec WorkingDirectory="$(AssemblyFileDir)" Command="$(Mono) &quot;$(PrePatcherFileDir)/PrePatcher.exe&quot; Assembly-CSharp.dll Assembly-CSharp-patched.dll" />
         <Copy SkipUnchangedFiles="true" SourceFiles="$(AssemblyFileDir)/Assembly-CSharp-patched.dll" DestinationFiles="$(AssemblyFileDir)/Assembly-CSharp.dll" />
 
