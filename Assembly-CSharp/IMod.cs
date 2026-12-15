@@ -32,6 +32,11 @@ namespace Modding
         /// <summary>
         ///     Called after preloading of all mods.
         /// </summary>
+        void Initialize();
+
+        /// <summary>
+        ///     Called after preloading of all mods.
+        /// </summary>
         /// <param name="preloadedObjects">The preloaded objects relevant to this <see cref="Mod" /></param>
         void Initialize(Dictionary<string, Dictionary<string, GameObject>> preloadedObjects);
 
@@ -52,6 +57,12 @@ namespace Modding
         /// </summary>
         /// <returns></returns>
         string GetMenuButtonText();
+
+        /// <summary>
+        ///     Returns the path that should be used for user-generated data.
+        /// </summary>
+        /// <returns></returns>
+        string GetUGCPath();
     }
 
     internal static class IModExtensions
