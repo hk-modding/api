@@ -76,5 +76,10 @@ namespace Modding
         ///     Maximum number of days to preserve modlogs for.
         /// </summary>
         public int ModlogMaxAge = 7;
+
+        /// <summary>
+        ///     Determines if the username should be redacted in log files.
+        /// </summary>
+        public bool RedactUsernameInLogs = false;
     }
 }

@@ -159,7 +159,30 @@ namespace Modding
             string levelText = _shortLoggingLevel ? $"[{LogLevelExt.ToShortString(level).ToUpper()}]:" : $"[{level.ToString().ToUpper()}]:";
             string prefixText = _includeTimestamps ? timeText + levelText : levelText;
 
-            WriteToFile(ExpandLines(prefixText, message), level);
+            WriteToFile(ExpandLines(prefixText, RedactUserHome(message)), level);
+        }
+
+        /// <summary>
+        /// Returns a copy of <paramref name="message"/> with the home/userprofile path redacted.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        private static string RedactUserHome(string message)
+        {
+            if (!ModHooks.GlobalSettings.RedactUsernameInLogs)
+            {
+                return message;
+            }
+            string userHomeFolderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string userHomeFolderPathWithAltSeparator = userHomeFolderPath.Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string stringToReplaceHomeFolderWith = SystemInfo.operatingSystemFamily switch
+            {
+                OperatingSystemFamily.Windows => "%USERPROFILE%",
+                OperatingSystemFamily.MacOSX => "$HOME",
+                OperatingSystemFamily.Linux => "$HOME",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            return message.Replace(userHomeFolderPath, stringToReplaceHomeFolderWith).Replace(userHomeFolderPathWithAltSeparator, stringToReplaceHomeFolderWith);
         }
 
         /// <summary>
