@@ -384,6 +384,8 @@ namespace Modding
                     Logger.APILogger.LogError(ex);
                 }
             }
+
+            Logger.CloseFileStream();
         }
 
         /// <summary>

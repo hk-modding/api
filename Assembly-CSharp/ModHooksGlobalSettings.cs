@@ -83,5 +83,10 @@ namespace Modding
         ///     The root folder in which mods might store user-generated content.
         /// </summary>
         public string UserGeneratedContentRootFolder = Path.Combine(Application.persistentDataPath, "UGC");
+
+        /// <summary>
+        ///     Determines if the username should be redacted in log files.
+        /// </summary>
+        public bool RedactUsernameInLogs = false;
     }
 }

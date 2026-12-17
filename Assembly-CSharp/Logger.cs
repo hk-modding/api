@@ -27,11 +27,12 @@ namespace Modding
         private static string OldLogDir = Path.Combine(Application.persistentDataPath, "Old ModLogs");
 
         internal static readonly SimpleLogger APILogger = new("API");
+        internal static readonly SimpleLogger UnityLogger = new("UNITY");
 
         internal static void InitializeFileStream()
         {
             Debug.Log("Creating Mod Logger");
-            
+
             _logLevel = LogLevel.Debug;
 
             Directory.CreateDirectory(OldLogDir);
@@ -39,33 +40,90 @@ namespace Modding
             string current = Path.Combine(Application.persistentDataPath, "ModLog.txt");
 
             BackupLog(current, OldLogDir);
-            
+
             var fs = new FileStream(current, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
-            
-            lock (Locker) 
+
+            lock (Locker)
                 Writer = new StreamWriter(fs, Encoding.UTF8) { AutoFlush = true };
 
             File.SetCreationTimeUtc(current, DateTime.UtcNow);
+
+            Application.logMessageReceivedThreaded += OnApplicationLogMessageReceivedThreaded;
+        }
+
+        internal static void CloseFileStream()
+        {
+            Debug.Log("Closing Mod Logger");
+
+            Application.logMessageReceivedThreaded -= OnApplicationLogMessageReceivedThreaded;
+
+            lock (Locker)
+            {
+                Writer.Flush();
+                Writer.Close();
+                Writer.Dispose();
+                Writer = null;
+            }
         }
 
         private static void BackupLog(string path, string dir)
         {
-            if (!File.Exists(path)) 
+            if (!File.Exists(path))
                 return;
-            
+
             string time = File.GetCreationTimeUtc(path).ToString("MM dd yyyy (HH mm ss)", CultureInfo.InvariantCulture);
-            
+
             File.Move(path, Path.Combine(dir, $"ModLog {time}.txt"));
+        }
+
+        private static void OnApplicationLogMessageReceivedThreaded(string logString, string stackTrace, LogType type)
+        {
+            Action<string> unityLoggerLogFunction = type switch
+            {
+                LogType.Error => UnityLogger.LogFine,
+                LogType.Assert => UnityLogger.LogDebug,
+                LogType.Warning => UnityLogger.LogWarn,
+                LogType.Log => UnityLogger.Log, // Info
+                LogType.Exception => UnityLogger.LogError,
+
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            StringBuilder lineBuilder = new StringBuilder();
+            lineBuilder.Append(logString);
+            if (!string.IsNullOrWhiteSpace(stackTrace))
+            {
+                // stackTrace has some content, format it into a single line
+                // "Test1\nTest2\nTest3" => "(from Test1 (from Test2 (from Test3)))"
+                StringBuilder stackBuilder = new StringBuilder();
+                string[] stackTraceLines = stackTrace.Split("\n");
+                for (int i = 0; i < stackTraceLines.Length; i++)
+                {
+                    string line = stackTraceLines[stackTraceLines.Length - 1 - i];
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    stackBuilder.Insert(0, "(from " + line + " ");
+                }
+                // trim the trailing space, then append the closing parens
+                stackBuilder.Length--; // removes trailing space
+                for (int i = 0; i < stackTraceLines.Count(l => !string.IsNullOrWhiteSpace(l)); i++)
+                {
+                    stackBuilder.Append(')');
+                }
+
+                lineBuilder.Append(" ");
+                lineBuilder.Append(stackBuilder);
+            }
+            unityLoggerLogFunction(lineBuilder.ToString());
         }
 
         internal static void ClearOldModlogs()
         {
             string oldLogDir = Path.Combine(Application.persistentDataPath, "Old ModLogs");
-            
+
             APILogger.Log($"Deleting modlogs older than {ModHooks.GlobalSettings.ModlogMaxAge} days ago");
 
             DateTime limit = DateTime.UtcNow.AddDays(-ModHooks.GlobalSettings.ModlogMaxAge);
-            
+
             foreach (string file in Directory.GetFiles(oldLogDir).Where(f => File.GetCreationTimeUtc(f) < limit))
             {
                 File.Delete(file);
@@ -94,14 +152,37 @@ namespace Modding
         /// <param name="level">Level of Log</param>
         public static void Log(string message, LogLevel level)
         {
-            if (_logLevel > level) 
+            if (_logLevel > level)
                 return;
-            
+
             string timeText = "[" + DateTime.Now.ToUniversalTime().ToString("HH:mm:ss") + "]:"; // uses ISO 8601
             string levelText = _shortLoggingLevel ? $"[{LogLevelExt.ToShortString(level).ToUpper()}]:" : $"[{level.ToString().ToUpper()}]:";
             string prefixText = _includeTimestamps ? timeText + levelText : levelText;
-            
-            WriteToFile(ExpandLines(prefixText, message), level);
+
+            WriteToFile(ExpandLines(prefixText, RedactUserHome(message)), level);
+        }
+
+        /// <summary>
+        /// Returns a copy of <paramref name="message"/> with the home/userprofile path redacted.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        private static string RedactUserHome(string message)
+        {
+            if (!ModHooks.GlobalSettings.RedactUsernameInLogs)
+            {
+                return message;
+            }
+            string userHomeFolderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string userHomeFolderPathWithAltSeparator = userHomeFolderPath.Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string stringToReplaceHomeFolderWith = SystemInfo.operatingSystemFamily switch
+            {
+                OperatingSystemFamily.Windows => "%USERPROFILE%",
+                OperatingSystemFamily.MacOSX => "$HOME",
+                OperatingSystemFamily.Linux => "$HOME",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            return message.Replace(userHomeFolderPath, stringToReplaceHomeFolderWith).Replace(userHomeFolderPathWithAltSeparator, stringToReplaceHomeFolderWith);
         }
 
         /// <summary>
