@@ -149,6 +149,11 @@ namespace Modding
         /// <returns>List of tuples containg scene names and the respective actions.</returns>
         public virtual (string, Func<IEnumerator>)[] PreloadSceneHooks() => Array.Empty<(string, Func<IEnumerator>)>();
 
+        /// <summary>
+        ///     Called after preloading of all mods.
+        /// </summary>
+        public virtual void Initialize() { }
+
         /// <inheritdoc />
         /// <summary>
         ///     Called after preloading of all mods.
@@ -180,16 +185,25 @@ namespace Modding
         }
 
         /// <summary>
-        ///     Called after preloading of all mods.
-        /// </summary>
-        public virtual void Initialize() { }
-
-        /// <summary>
         ///     If this mod defines a menu via the <see cref="IMenuMod"/> or <see cref="ICustomMenuMod"/> interfaces, override this method to 
         ///     change the text of the button to jump to this mod's menu.
         /// </summary>
         /// <returns></returns>
         public virtual string GetMenuButtonText() => $"{GetName()} {Lang.Get("MAIN_OPTIONS", "MainMenu")}";
+
+        /// <summary>
+        ///     Returns the path that should be used for user-generated data.
+        /// </summary>
+        /// <returns></returns>
+        public virtual string GetUGCPath()
+        {
+            string ugcPath = Path.Combine(ModHooks.GlobalSettings.UserGeneratedContentRootFolder, GetName());
+            if (!Directory.Exists(ugcPath))
+            {
+                Directory.CreateDirectory(ugcPath);
+            }
+            return ugcPath;
+        }
 
         private void HookSaveMethods()
         {

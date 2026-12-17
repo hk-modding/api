@@ -52,6 +52,12 @@ namespace Modding
         /// </summary>
         /// <returns></returns>
         string GetMenuButtonText();
+
+        /// <summary>
+        ///     Returns the path that should be used for user-generated data.
+        /// </summary>
+        /// <returns></returns>
+        string GetUGCPath();
     }
 
     internal static class IModExtensions
