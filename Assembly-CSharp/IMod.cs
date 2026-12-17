@@ -32,11 +32,6 @@ namespace Modding
         /// <summary>
         ///     Called after preloading of all mods.
         /// </summary>
-        void Initialize();
-
-        /// <summary>
-        ///     Called after preloading of all mods.
-        /// </summary>
         /// <param name="preloadedObjects">The preloaded objects relevant to this <see cref="Mod" /></param>
         void Initialize(Dictionary<string, Dictionary<string, GameObject>> preloadedObjects);
 
