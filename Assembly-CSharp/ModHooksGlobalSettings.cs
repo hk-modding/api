@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using System.IO;
+using UnityEngine;
 
 namespace Modding
 {
@@ -80,6 +82,6 @@ namespace Modding
         /// <summary>
         ///     The root folder in which mods might store user-generated content.
         /// </summary>
-        public string UserGeneratedContentRootFolder = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "UGC");
+        public string UserGeneratedContentRootFolder = Path.Combine(Application.persistentDataPath, "UGC");
     }
 }
