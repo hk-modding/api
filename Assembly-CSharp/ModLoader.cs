@@ -339,36 +339,49 @@ namespace Modding
         
         private static ConcurrentQueue<FileSystemEventArgs> hotReloadEvents = new();
 
+        private const float HotReloadDebounceSeconds = 0.2f; // a single rebuild can emit various combinations of `Deleted`, `Changed` and `Created` events
+        private static readonly Dictionary<string, float> lastHotReloadEvent = new();
+
         internal static void HandleHotReloadEvents()
         {
+            float now = Time.realtimeSinceStartup;
+
             while (hotReloadEvents.TryDequeue(out var e))
             {
                 Logger.APILogger.LogDebug($"Got file system event {e.ChangeType} at {e.FullPath}");
-                switch (e.ChangeType)
+                lastHotReloadEvent[e.FullPath] = now;
+                
+                if (e is RenamedEventArgs renamed)
                 {
-                    case WatcherChangeTypes.Created:
-                        Logger.APILogger.Log($"Loading mods from {e.FullPath}");
-                        HotLoadModAssembly(e.FullPath);
-                        break;
-                    case WatcherChangeTypes.Deleted:
-                        Logger.APILogger.Log($"Unloading mods from {e.FullPath}");
-                        HotUnloadModAssembly(e.FullPath);
-                        break;
-                    case WatcherChangeTypes.Changed:
-                        Logger.APILogger.Log($"Reloading mods from {e.FullPath}");
-                        HotUnloadModAssembly(e.FullPath);
-                        HotLoadModAssembly(e.FullPath);
-                        break;
-                    case WatcherChangeTypes.Renamed:
-                        var renamedEvent = (RenamedEventArgs) e;
-                        Logger.APILogger.Log($"Reloading mods from {e.FullPath}");
-                        HotUnloadModAssembly(renamedEvent.OldFullPath);
-                        HotLoadModAssembly(renamedEvent.FullPath);
-                        break;
-                    
-                    case WatcherChangeTypes.All:
-                    default: throw new ArgumentOutOfRangeException();
+                    lastHotReloadEvent[renamed.OldFullPath] = now;
                 }
+            }
+
+            if (lastHotReloadEvent.Count == 0) return;
+
+            List<string> settled = lastHotReloadEvent
+                .Where(kv => now - kv.Value >= HotReloadDebounceSeconds)
+                .Select(kv => kv.Key)
+                .ToList();
+            foreach (string path in settled)
+            {
+                lastHotReloadEvent.Remove(path);
+                ReloadModAssembly(path);
+            }
+        }
+
+        private static void ReloadModAssembly(string assemblyPath)
+        {
+            if (ModInstancesByAssembly.ContainsKey(assemblyPath))
+            {
+                Logger.APILogger.Log($"Unloading mods from {assemblyPath}");
+                HotUnloadModAssembly(assemblyPath);
+            }
+
+            if (File.Exists(assemblyPath))
+            {
+                Logger.APILogger.Log($"Loading mods from {assemblyPath}");
+                HotLoadModAssembly(assemblyPath);
             }
         }
 
@@ -423,11 +436,6 @@ namespace Modding
             }
             
             try {
-                // Renames sometimes emit [Changed, Created, Deleted]
-                if (!File.Exists(assemblyPath))
-                {
-                    return;
-                }
                 var assembly = LoadHotReloadDll(assemblyPath);
                 List<ModInstance> newAssemblyMods = InstantiateMods(assembly);
                 ModInstancesByAssembly[assemblyPath] = newAssemblyMods;
