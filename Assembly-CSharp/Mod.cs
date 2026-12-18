@@ -38,6 +38,12 @@ namespace Modding
         /// </summary>
         public readonly string Name;
 
+        /// <summary>
+        ///     The mod directory. Matches `Assembly.Location`, but can be relied on during hot reloading.
+        ///     Only set from `Initialize` onwards, and `null` in the constructor of the mod.
+        /// </summary>
+        public string ModDirectory { get; internal set; }
+
         /// <inheritdoc />
         /// <summary>
         ///     Constructs the mod, assigns the instance and sets the name.
@@ -111,13 +117,17 @@ namespace Modding
             string globalSettingsFileName = $"{GetType().Name}.GlobalSettings.json";
 
             string location = GetType().Assembly.Location;
-            string directory = Path.GetDirectoryName(location);
-            string globalSettingsOverride = Path.Combine(directory, globalSettingsFileName);
+            // TODO: not set while hot reloading
+            if (!string.IsNullOrEmpty(location))
+            { 
+                string directory = Path.GetDirectoryName(location);
+                string globalSettingsOverride = Path.Combine(directory, globalSettingsFileName);
 
-            if (File.Exists(globalSettingsOverride))
-            {
-                Log("Overriding Global Settings path with Mod directory");
-                return globalSettingsOverride;
+                if (File.Exists(globalSettingsOverride))
+                {
+                    Log("Overriding Global Settings path with Mod directory");
+                    return globalSettingsOverride;
+                }
             }
             
             return Path.Combine(Application.persistentDataPath, globalSettingsFileName);
@@ -197,6 +207,14 @@ namespace Modding
             ModHooks.SaveLocalSettings += SaveLocalSettings;
             ModHooks.LoadLocalSettings += LoadLocalSettings;
             UnityEngine.SceneManagement.SceneManager.activeSceneChanged += SceneChanged;
+        }
+
+        internal void UnhookSaveMethods()
+        {
+            ModHooks.ApplicationQuitHook -= SaveGlobalSettings;
+            ModHooks.SaveLocalSettings -= SaveLocalSettings;
+            ModHooks.LoadLocalSettings -= LoadLocalSettings;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged -= SceneChanged;
         }
 
         private void SceneChanged(Scene arg0, Scene arg1)
