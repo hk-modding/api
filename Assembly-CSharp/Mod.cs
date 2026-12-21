@@ -198,10 +198,7 @@ namespace Modding
         public virtual string GetUGCPath()
         {
             string ugcPath = Path.Combine(ModHooks.GlobalSettings.UserGeneratedContentRootFolder, GetName());
-            if (!Directory.Exists(ugcPath))
-            {
-                Directory.CreateDirectory(ugcPath);
-            }
+            Directory.CreateDirectory(ugcPath);
             return ugcPath;
         }
 
