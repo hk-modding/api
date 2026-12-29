@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using System.IO;
+using UnityEngine;
 
 namespace Modding
 {
@@ -76,6 +78,11 @@ namespace Modding
         ///     Maximum number of days to preserve modlogs for.
         /// </summary>
         public int ModlogMaxAge = 7;
+
+        /// <summary>
+        ///     The root folder in which mods might store user-generated content.
+        /// </summary>
+        public string UserGeneratedContentRootFolder = Path.Combine(Application.persistentDataPath, "UGC");
 
         /// <summary>
         ///     Determines if the username should be redacted in log files.

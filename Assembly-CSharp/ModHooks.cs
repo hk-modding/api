@@ -117,6 +117,7 @@ namespace Modding
                     Logger.SetLogLevel(GlobalSettings.LoggingLevel);
                     Logger.SetUseShortLogLevel(GlobalSettings.ShortLoggingLevel);
                     Logger.SetIncludeTimestampt(GlobalSettings.IncludeTimestamps);
+                    Directory.CreateDirectory(GlobalSettings.UserGeneratedContentRootFolder);
                 }
             }
             catch (Exception e)
